@@ -8,6 +8,7 @@ const routes = [
   { path: '/login', component: Login, meta: { guest: true } },
   { path: '/register', component: Register, meta: { guest: true } },
   { path: '/', component: Dashboard, meta: { requiresAuth: true } },
+  
 ];
 
 const router = createRouter({
