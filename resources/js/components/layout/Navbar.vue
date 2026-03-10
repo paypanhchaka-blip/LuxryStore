@@ -1,45 +1,62 @@
 <template>
-    <nav class="navbar navbar-expand-lg shop-navbar">
+    <nav class="shop-navbar">
         <div class="container-fluid navbar-shell">
-            <RouterLink class="navbar-brand brand-link" to="/">
-                <img :src="logoUrl" alt="MyShop logo" width="90" height="60" class="brand-logo">
-                <span class="brand-name">Jurx Shop</span>
-            </RouterLink>
+            <div class="utility-row">
+                <div class="utility-left">
+                    <button class="plain-action" type="button">
+                        English
+                        <span class="chevron">v</span>
+                    </button>
+                    <a href="#" class="plain-link">Stores</a>
+                    <a href="#" class="plain-link">Customer Care</a>
+                </div>
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
+                <RouterLink class="brand-link" to="/">
+                    <img :src="logoUrl" alt="MyShop logo" width="54" height="54" class="brand-logo">
+                    <span class="brand-name">JURX SHOP</span>
+                </RouterLink>
 
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 nav-links">
-                    <li class="nav-item">
-                        <RouterLink class="nav-link" :class="{ active: route.path === '/' }" to="/">Home</RouterLink>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="/">Products</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-                </ul>
-
-                <div class="d-flex align-items-center gap-2 auth-actions">
+                <div class="utility-right">
                     <template v-if="!authStore.isLoggedIn">
-                        <RouterLink to="/login" class="btn btn-outline-dark btn-sm rounded-pill px-3">Login</RouterLink>
-                        <RouterLink to="/register" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold">Sign Up</RouterLink>
+                        <RouterLink to="/login" class="sign-in-link">Sign in</RouterLink>
+                        <RouterLink to="/register" class="sign-up-link">Join</RouterLink>
                     </template>
                     <template v-else>
-                        <span class="user-greeting text-dark me-2 d-none d-lg-inline">Hi, {{ authStore.user?.name || 'User' }}</span>
-                        <button @click="handleLogout" class="btn btn-danger btn-sm rounded-pill px-3 fw-semibold">
-                            <span class="d-none d-sm-inline">Logout</span>
-                            <span class="d-inline d-sm-none">🚪</span>
-                        </button>
+                        <span class="user-greeting">Hi, {{ authStore.user?.name || 'User' }}</span>
+                        <button @click="handleLogout" class="logout-link" type="button">Logout</button>
                     </template>
+                </div>
+            </div>
+
+            <div class="nav-row navbar navbar-expand-lg">
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent"
+                    aria-controls="navbarSupportedContent"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav nav-links">
+                        <li class="nav-item">
+                            <RouterLink class="nav-link" :class="{ active: route.path === '/' }" to="/">Home </RouterLink>
+                        </li>
+                        <li class="nav-item">
+                            <RouterLink class="nav-link" :class="{ active: route.path === '/product' }" to="/product">Product</RouterLink>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+                    </ul>
+
+                    <form class="search-box" role="search" @submit.prevent>
+                        <input type="search" placeholder="Search entire store here..." aria-label="Search">
+                        <button type="submit" aria-label="Search">Search</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -55,6 +72,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 const logoUrl = `${import.meta.env.BASE_URL}image/logo.jpg`
 
+
 const handleLogout = async () => {
     await authStore.logout()
     router.push('/login')
@@ -63,105 +81,206 @@ const handleLogout = async () => {
 
 <style scoped>
 .shop-navbar {
-    background: linear-gradient(135deg, #fffdf8 0%, #fff6e8 100%);
-    border-bottom: 1px solid #f0e3c6;
-    box-shadow: 0 8px 24px rgba(63, 45, 11, 0.08);
+    background: #ffffff;
+    border-top: 2px solid #b6d6ea;
+    border-bottom: 1px solid #e6e6e6;
+    box-shadow: 0 10px 28px rgba(8, 8, 8, 0.08);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
 .navbar-shell {
-    padding-top: 0.45rem;
-    padding-bottom: 0.45rem;
+    max-width: 1500px;
+    padding: 0.6rem 1.6rem 0.8rem;
+}
+
+.utility-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.utility-left,
+.utility-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.utility-right {
+    justify-content: flex-end;
+}
+
+.plain-action,
+.plain-link,
+.sign-in-link,
+.sign-up-link,
+.logout-link {
+    border: 0;
+    background: transparent;
+    color: #191919;
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0;
+}
+
+.plain-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+}
+
+.chevron {
+    font-size: 0.72rem;
 }
 
 .brand-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.55rem;
+    color: #050505;
     text-decoration: none;
 }
 
 .brand-logo {
+    width: 44px;
+    height: 44px;
     object-fit: contain;
-    transition: transform 0.2s ease;
-}
-
-.brand-link:hover .brand-logo {
-    transform: translateY(-1px);
 }
 
 .brand-name {
-    font-size: 1.3rem;
+    letter-spacing: 0.07em;
+    font-size: clamp(1.15rem, 1.8vw, 2rem);
     font-weight: 800;
-    letter-spacing: 0.02em;
-    color: #2f2414;
-}
-
-.nav-links {
-    gap: 0.5rem;
-}
-
-.nav-link {
-    color: #5c4a2f;
-    font-weight: 600;
-    border-radius: 999px;
-    padding: 0.45rem 0.9rem;
-    transition: all 0.2s ease;
-}
-
-.nav-link:hover {
-    color: #2f2414;
-    background-color: rgba(206, 166, 82, 0.18);
-}
-
-.nav-link.active {
-    color: #2f2414;
-    background-color: rgba(255, 191, 63, 0.32);
-}
-
-.auth-actions .btn {
-    white-space: nowrap;
 }
 
 .user-greeting {
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    color: #202020;
+}
+
+.nav-row {
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 0.55rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.8rem;
+    margin-right: auto;
+}
+
+.nav-link {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1a1a1a;
+    padding: 0.35rem 0.45rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #000000;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.search-box {
+    width: min(360px, 100%);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border: 1px solid #9f9f9f;
+    height: 42px;
+}
+
+.search-box input {
+    border: 0;
+    padding: 0 0.85rem;
+    font-size: 0.98rem;
+    outline: none;
+}
+
+.search-box button {
+    border: 0;
+    border-left: 1px solid #9f9f9f;
+    background: #ffffff;
+    width: 80px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 1199px) {
+    .nav-links {
+        gap: 0.45rem;
+    }
+
+    .nav-link {
+        font-size: 0.92rem;
+    }
 }
 
 @media (max-width: 991px) {
-    .brand-name {
-        font-size: 1.1rem;
+    .utility-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0.8rem;
+    }
+
+    .utility-left,
+    .utility-right {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+    }
+
+    .nav-row {
+        padding-top: 0.3rem;
     }
 
     .nav-links {
-        margin-top: 0.75rem;
-        margin-bottom: 0.75rem;
-        gap: 0.35rem;
+        margin: 0.7rem 0;
+        width: 100%;
     }
 
-    .auth-actions {
-        padding-bottom: 0.5rem;
+    .search-box {
+        width: 100%;
+        margin-bottom: 0.4rem;
+    }
+
+    .navbar-toggler {
+        margin-left: auto;
     }
 }
 
 @media (max-width: 576px) {
+    .navbar-shell {
+        padding: 0.6rem 0.8rem 0.75rem;
+    }
+
+    .utility-left,
+    .utility-right {
+        font-size: 0.9rem;
+    }
+
     .brand-name {
-        display: none;
+        font-size: 1.05rem;
+        letter-spacing: 0.04em;
     }
 
     .brand-logo {
-        width: 72px;
-        height: 48px;
+        width: 34px;
+        height: 34px;
     }
 
-    .auth-actions {
-        width: 100%;
-    }
-
-    .auth-actions .btn {
-        flex: 1;
+    .plain-link:nth-of-type(2) {
+        display: none;
     }
 }
 </style>
