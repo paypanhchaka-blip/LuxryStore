@@ -49,8 +49,12 @@
                         <li class="nav-item">
                             <RouterLink class="nav-link" :class="{ active: route.path === '/product' }" to="/product">Product</RouterLink>
                         </li>
-                        <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+                        <li class="nav-item">
+                            <RouterLink class="nav-link" :class="{ active: route.path === '/about' }" to="/about">About Us</RouterLink>
+                        </li>
+                        <li class="nav-item">
+                            <RouterLink class="nav-link" :class="{ active: route.path === '/contact' }" to="/contact">Contact Us</RouterLink>
+                        </li>
                     </ul>
 
                     <form class="search-box" role="search" @submit.prevent>

@@ -32,7 +32,27 @@ const routes = [
     component: Product,
     meta: { requiresAuth: true }
     
+  },
+  {
+    path: '/about',
+    name: 'About',
+    component: () => import('@/view/About/About.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/contact',
+    name: 'Contact',
+    component: () => import('@/view/Contact/Contact.vue'),
+    meta: { requiresAuth: true }
   }
+]
+
+const navigation=[
+  {name:'Home',path:'/'},
+  {name:'Product',path:'/product'},
+  {name:'Login',path:'/login'},
+  {name:'Register',path:'/register'}
+
 ]
 
 const router = createRouter({
